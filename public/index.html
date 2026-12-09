@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<meta charset="UTF-8">
+<title>Data Mahasiswa</title>
+<h2>Data Mahasiswa</h2>
+<button onclick="tampilkan()">Tampilkan Data</button>
+<p id="pesan"></p>
+<ul id="daftar"></ul>
+<script>
+async function tampilkan() {
+  const pesan = document.getElementById('pesan');
+  const daftar = document.getElementById('daftar');
+  pesan.textContent = 'Memuat data...';
+  daftar.replaceChildren();
+  try {
+    const respons = await fetch('/api/mahasiswa');
+    if (!respons.ok) throw new Error('HTTP ' + respons.status);
+    const data = await respons.json();
+    for (const mhs of data) {
+      const baris = document.createElement('li');
+      baris.textContent = `${mhs.nim} - ${mhs.nama} - ${mhs.prodi}`;
+      daftar.append(baris);
+    }
+    pesan.textContent = `${data.length} mahasiswa ditemukan.`;
+  } catch (error) {
+    pesan.textContent = 'Data gagal dimuat. ' + error.message;
+  }
+}
+</script>
+</html>
